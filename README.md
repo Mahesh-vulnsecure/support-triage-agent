@@ -4,6 +4,8 @@ A small, readable reference implementation of a support-triage assistant that is
 
 **The model classifies and drafts. Deterministic code and a person decide what is sent.**
 
+▶ [Watch the 2-minute narrated demo](https://mahesh-vulnsecure.github.io/portfolio/assets/videos/support-triage-agent-demo.mp4) (synthetic data, scripted model responses).
+
 Small support teams spend a large part of the day on the same first pass: tag the ticket, route it, find the help-centre article, write the first reply. This project shows how to hand that repetitive part to a language model without handing it the keys. Every ticket is masked before the model sees it, every reply must cite the help-centre passage it relies on, a policy guard written as plain code decides what may be sent automatically, refunds, account changes, legal, security and angry customers always go to a person, and every step lands in a tamper-evident audit log. The goal is that the person you hire spends their time on the hard tickets, not that nobody is hired. Everything here runs offline on synthetic data for a fictional company.
 
 ```mermaid
