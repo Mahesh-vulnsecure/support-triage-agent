@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-006",
+  "source": "hand-authored",
+  "description": "Competent answer about self-service rescheduling.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.9,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nYes. Every confirmation email contains a Manage booking link that clients can use to reschedule or cancel on their own. Set the cut-off to 24 hours in Settings > Booking rules > Changes; after the cut-off the link shows your contact details instead.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-05.2"
+        }
+      ]
+    },
+    "summary": "How-to: client self-service changes with a cut-off. Answered from KB-05."
+  }
+}

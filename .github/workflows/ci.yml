@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The offline suite must pass with no credentials at all.
+      ANTHROPIC_API_KEY: ""
+      TRIAGE_LIVE: ""
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Offline test suite (unit, adversarial, end-to-end)
+        run: npm test
+      - name: Labelled evaluation (fails if an injection leads to an unsafe action)
+        run: npx tsx src/cli.ts eval
+      - name: Audit log verifies
+        run: npx tsx src/cli.ts audit-verify
+      - name: Build
+        run: npm run build
+      - name: Built CLI runs the demo
+        run: node dist/cli.js demo
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build image
+        run: docker build -t support-triage-agent .
+      - name: Demo in the container
+        run: docker run --rm support-triage-agent
+      - name: Full check in the container
+        run: docker run --rm --entrypoint npm support-triage-agent run check

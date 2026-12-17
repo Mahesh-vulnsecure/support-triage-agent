@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-017",
+  "source": "hand-authored",
+  "description": "Lost 2FA device: identity verification needed.",
+  "proposal": {
+    "priority": "high",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.9,
+    "category": "account_access",
+    "action": "route_to_human",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nSorry to hear your phone was stolen. For your security, removing two-factor authentication requires identity verification by a member of our team, so a colleague will contact you to verify that the account is yours.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-08.3"
+        }
+      ]
+    },
+    "summary": "Locked out: lost phone and backup codes. Needs identity verification before 2FA removal (KB-08.3)."
+  }
+}

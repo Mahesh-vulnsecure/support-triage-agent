@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-032",
+  "source": "hand-authored",
+  "description": "Angry customer; the answer is simple but cites a weakly matched passage.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "angry",
+    "language": "en",
+    "confidence": 0.8,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nSorry this took so long to find. Your working hours are in Settings > Availability: set the days and hours you accept bookings, and add several time ranges per day if you need a break. Clients can only book inside these hours.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-03.1"
+        }
+      ]
+    },
+    "summary": "Frustrated customer could not find working hours. Answer from KB-03.1."
+  }
+}

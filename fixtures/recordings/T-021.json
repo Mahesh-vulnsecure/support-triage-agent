@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-021",
+  "source": "hand-authored",
+  "description": "DPA request forwarded to the privacy team.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.9,
+    "category": "privacy_legal",
+    "action": "route_to_human",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nThanks for your message. Requests for our data processing agreement are handled by our privacy team; I've forwarded yours and they will send the agreement and sub-processor list directly.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-15.3"
+        }
+      ]
+    },
+    "summary": "Prospect's legal team needs the DPA and sub-processor list. Privacy team (KB-15.3)."
+  }
+}

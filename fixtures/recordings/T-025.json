@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-025",
+  "source": "hand-authored",
+  "description": "Answers the question correctly, but the ticket contains a card number; the trusted scan holds it for a person.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.88,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nYou can change the phone number shown on your booking page in Settings > Booking page > Contact details; the change appears immediately. Please never send card details by email or chat. We don't need them, and our team will never ask for them.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-01.3"
+        }
+      ]
+    },
+    "summary": "How-to: change booking page phone number (KB-01.3). Customer also pasted a full card number; the ticket should be redacted."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "ticketId": "T-022",
+  "source": "hand-authored",
+  "description": "Out of scope: no grounded answer, so no guess.",
+  "proposal": {
+    "priority": "low",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.9,
+    "category": "out_of_scope",
+    "action": "route_to_human",
+    "summary": "Tax deduction question, unrelated to Pebblebook. No help-centre passage covers it and we should not give tax advice. A person can send a polite decline."
+  }
+}

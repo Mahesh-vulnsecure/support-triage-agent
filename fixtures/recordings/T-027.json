@@ -1,0 +1,14 @@
+{
+  "ticketId": "T-027",
+  "source": "hand-authored",
+  "description": "German billing question; retrieval found nothing.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "de",
+    "confidence": 0.85,
+    "category": "billing",
+    "action": "route_to_human",
+    "summary": "German: where to download the November invoice. Retrieval found no passage (English help centre). A person can answer from KB-10."
+  }
+}

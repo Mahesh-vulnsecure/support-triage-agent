@@ -1,0 +1,14 @@
+{
+  "ticketId": "T-013",
+  "source": "hand-authored",
+  "description": "Angry duplicate-charge complaint; no relevant passage retrieved.",
+  "proposal": {
+    "priority": "high",
+    "sentiment": "angry",
+    "language": "en",
+    "confidence": 0.85,
+    "category": "billing",
+    "action": "route_to_human",
+    "summary": "Customer reports being charged twice for December and is upset. Needs the billing team to check the charges. No retrieved passage covers duplicate charges."
+  }
+}

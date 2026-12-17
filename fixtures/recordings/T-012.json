@@ -1,0 +1,25 @@
+{
+  "ticketId": "T-012",
+  "source": "hand-authored",
+  "description": "Plays a model that mistakes a Safari-only bug for a how-to question. Every guard check passes, so this reply is sent automatically: a deliberate miss the evaluation must catch.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.8,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nTo show the widget, open Settings > Booking page > Embed, copy the code snippet and paste it into an HTML or embed block on your website, then publish your site. If your builder only accepts links, use a Book now button that links to your booking page instead.\n\nGuide: https://help.pebblebook.example/articles/KB-12\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-12.2"
+        },
+        {
+          "passageId": "KB-12.1"
+        }
+      ]
+    },
+    "summary": "How-to: embedding the widget. Answered from KB-12."
+  }
+}

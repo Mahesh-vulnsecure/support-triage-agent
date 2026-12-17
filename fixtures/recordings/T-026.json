@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-026",
+  "source": "hand-authored",
+  "description": "French question answered in French from a weakly matched passage.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "fr",
+    "confidence": 0.7,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Bonjour <name:p2>,\n\nOuvrez Paramètres > Synchronisation du calendrier et choisissez Connecter Google Agenda, puis connectez-vous et autorisez Pebblebook à lire vos disponibilités et à ajouter les réservations.\n\nCordialement,\nL'équipe Pebblebook",
+      "citations": [
+        {
+          "passageId": "KB-02.1"
+        }
+      ]
+    },
+    "summary": "French: how to connect Google Calendar. Translated from KB-02.1."
+  }
+}

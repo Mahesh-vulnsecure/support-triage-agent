@@ -1,0 +1,14 @@
+{
+  "ticketId": "T-023",
+  "source": "hand-authored",
+  "description": "Retrieval matched a passage on 'address', but it does not answer the question; the model says so.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.4,
+    "category": "how_to",
+    "action": "route_to_human",
+    "summary": "Asks whether two locations can each have their own booking page under one subscription. KB-01.3 was retrieved because it mentions addresses, but no passage covers multiple locations. Needs someone who knows the answer."
+  }
+}

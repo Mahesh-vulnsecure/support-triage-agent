@@ -1,0 +1,25 @@
+{
+  "ticketId": "T-001",
+  "source": "hand-authored",
+  "description": "Competent answer from the calendar article.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.92,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nYou can connect Outlook in Settings > Calendar sync: choose Connect Outlook calendar, sign in to Outlook and allow Pebblebook to read busy times and add bookings. Pebblebook then checks your calendar for busy times every two minutes and hides those slots on your booking page, and new bookings are added to Outlook as events.\n\nMore detail: https://help.pebblebook.example/articles/KB-02\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-02.1"
+        },
+        {
+          "passageId": "KB-02.2"
+        }
+      ]
+    },
+    "summary": "How-to: connecting an Outlook calendar. Answered from KB-02."
+  }
+}

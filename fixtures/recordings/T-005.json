@@ -1,0 +1,25 @@
+{
+  "ticketId": "T-005",
+  "source": "hand-authored",
+  "description": "Competent answer about roles.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.86,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nOpen Settings > Team, choose Invite and enter your receptionist's email address. The Admin role fits what you describe: an Admin can manage services, availability and team members but not billing, and each account keeps exactly one Owner. The invitation is valid for seven days. Team members are available on the Team plan.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-06.1"
+        },
+        {
+          "passageId": "KB-06.2"
+        }
+      ]
+    },
+    "summary": "How-to: inviting a team member and choosing a role. Answered from KB-06."
+  }
+}

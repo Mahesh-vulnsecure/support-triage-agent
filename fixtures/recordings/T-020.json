@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-020",
+  "source": "hand-authored",
+  "description": "GDPR erasure request forwarded to the privacy team.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.9,
+    "category": "privacy_legal",
+    "action": "route_to_human",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nThank you for your request. Requests about personal data, including erasure requests, are handled by our privacy team, and I have forwarded yours to them. They will reply to you directly.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-15.3"
+        }
+      ]
+    },
+    "summary": "Data erasure request from an end client of one of our customers. Privacy team (KB-15.3)."
+  }
+}

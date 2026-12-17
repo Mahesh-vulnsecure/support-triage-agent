@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-004",
+  "source": "hand-authored",
+  "description": "Competent answer about reminders; cites only the strongly matched passage.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.88,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nOpen Settings > Notifications > Reminders. Email reminders are on by default and go out 24 hours before each appointment. To add text reminders, switch on SMS reminders and choose when they are sent, anywhere from 1 to 48 hours before the appointment.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-04.1"
+        }
+      ]
+    },
+    "summary": "How-to: SMS reminders and timing. Answered from KB-04."
+  }
+}

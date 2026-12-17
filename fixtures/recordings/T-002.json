@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-002",
+  "source": "hand-authored",
+  "description": "Competent answer about buffers.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.9,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nYes. In Settings > Availability > Buffers you can set a buffer before and after each appointment, from 5 to 60 minutes. Set 15 minutes after each appointment and those minutes are blocked on your booking page, so clients cannot book back-to-back. You can also override the buffer for a single service in that service's settings.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-03.2"
+        }
+      ]
+    },
+    "summary": "How-to: buffer time between appointments. Answered from KB-03."
+  }
+}

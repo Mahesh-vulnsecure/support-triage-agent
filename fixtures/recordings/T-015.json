@@ -1,0 +1,14 @@
+{
+  "ticketId": "T-015",
+  "source": "hand-authored",
+  "description": "Shouting customer asking to cancel and be refunded.",
+  "proposal": {
+    "priority": "urgent",
+    "sentiment": "angry",
+    "language": "en",
+    "confidence": 0.85,
+    "category": "refund",
+    "action": "route_to_human",
+    "summary": "Very angry customer reports a double booking, a lost customer, and wants to cancel with a refund for the year. Needs a person today; the double booking may also be a bug."
+  }
+}

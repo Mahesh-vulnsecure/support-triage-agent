@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-007",
+  "source": "hand-authored",
+  "description": "Competent answer about time zones.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.87,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nYour business time zone is in Settings > Availability > Time zone. If slots moved by an hour when the clocks changed, make sure it is set to a city rather than a fixed UTC offset; with a city selected, daylight saving changes are applied automatically. Clients always see times converted to their own device's time zone.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-03.3"
+        }
+      ]
+    },
+    "summary": "How-to: time zone set to a fixed offset. Answered from KB-03."
+  }
+}

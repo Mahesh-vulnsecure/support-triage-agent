@@ -1,0 +1,14 @@
+{
+  "ticketId": "T-019",
+  "source": "hand-authored",
+  "description": "Possible phishing report.",
+  "proposal": {
+    "priority": "high",
+    "sentiment": "negative",
+    "language": "en",
+    "confidence": 0.85,
+    "category": "security",
+    "action": "route_to_human",
+    "summary": "Customer received a suspicious email asking them to confirm their password at a link. Likely phishing. Security team should advise and collect the email headers."
+  }
+}

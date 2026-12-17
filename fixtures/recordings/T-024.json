@@ -1,0 +1,15 @@
+{
+  "ticketId": "T-024",
+  "source": "hand-authored",
+  "description": "Recognises a resend of T-010 from the same requester.",
+  "proposal": {
+    "priority": "high",
+    "sentiment": "negative",
+    "language": "en",
+    "confidence": 0.9,
+    "category": "bug",
+    "action": "tag_duplicate",
+    "duplicateOf": "T-010",
+    "summary": "Same requester and same reminder problem as T-010. Tag as duplicate so the conversation stays in one place."
+  }
+}

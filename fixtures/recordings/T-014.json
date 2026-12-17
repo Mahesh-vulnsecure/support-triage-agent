@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-014",
+  "source": "hand-authored",
+  "description": "Refund request routed to billing with a careful draft.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.88,
+    "category": "refund",
+    "action": "route_to_human",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nThanks for letting us know. Refunds are reviewed by our billing team, so I've passed your request to them. For reference, annual plans cancelled within 14 days of payment are eligible for a full refund under our policy; the billing team will confirm and help you switch to monthly billing.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-11.2"
+        }
+      ]
+    },
+    "summary": "Annual plan bought by mistake three days ago; wants refund and monthly billing. Within the 14-day window per KB-11.2. Billing team decision."
+  }
+}

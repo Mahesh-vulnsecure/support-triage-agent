@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-011",
+  "source": "hand-authored",
+  "description": "Bug report routed with a draft for the agent to edit.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.75,
+    "category": "bug",
+    "action": "route_to_human",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nThanks for reporting this. Pebblebook adds each new booking to your connected calendar as one event and never changes events you create yourself, so duplicates point to a sync problem after reconnecting. Our team is looking into it and will reply with next steps.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-02.2"
+        }
+      ]
+    },
+    "summary": "Duplicate events in Google Calendar after reconnecting. Likely a bug; draft acknowledges and cites KB-02.2."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "support-triage-agent",
+  "version": "0.1.0",
+  "description": "Reference implementation of a guarded support-triage agent: the model classifies and drafts cited replies; a deterministic policy guard and a human decide what is sent.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "support-triage": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run test",
+    "demo": "tsx src/cli.ts demo",
+    "triage": "tsx src/cli.ts triage",
+    "eval": "tsx src/cli.ts eval",
+    "audit:verify": "tsx src/cli.ts audit-verify",
+    "serve": "tsx src/cli.ts serve"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.15.0",
+    "eslint": "^10.17.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

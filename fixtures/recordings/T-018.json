@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-018",
+  "source": "hand-authored",
+  "description": "Ownership change request routed for verification.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.9,
+    "category": "account_change",
+    "action": "route_to_human",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nThanks for getting in touch. Because the current Owner has left, we need to verify the request before any change is made to the account owner or login email. A colleague will follow up with the steps.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-06.3"
+        }
+      ]
+    },
+    "summary": "Requests owner and login email change; previous manager left. Verification required (KB-06.3). Do not change anything from this ticket alone."
+  }
+}

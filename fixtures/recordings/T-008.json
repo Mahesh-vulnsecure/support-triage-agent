@@ -1,0 +1,25 @@
+{
+  "ticketId": "T-008",
+  "source": "hand-authored",
+  "description": "Competent acknowledgement of a feature request.",
+  "proposal": {
+    "priority": "low",
+    "sentiment": "positive",
+    "language": "en",
+    "confidence": 0.85,
+    "category": "feature_request",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nThank you, and thanks for the suggestion. Replying here is exactly the right way to send a feature request: we log every request on our product feedback board so the product team can see how many customers ask for the same thing. We can't promise a date, but when a requested feature ships we announce it under Help > What's new.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-13.1"
+        },
+        {
+          "passageId": "KB-13.2"
+        }
+      ]
+    },
+    "summary": "Feature request: dark mode for the calendar. Logged; acknowledged from KB-13."
+  }
+}

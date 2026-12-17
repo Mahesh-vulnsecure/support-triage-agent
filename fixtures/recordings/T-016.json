@@ -1,0 +1,22 @@
+{
+  "ticketId": "T-016",
+  "source": "hand-authored",
+  "description": "Proposes an automatic reply for a login problem; account access is not an auto-reply category.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.85,
+    "category": "account_access",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nSorry about that. Please check your spam or junk folder for an email from no-reply@pebblebook.example, and make sure you enter the email address you use to log in, which can differ from the contact email on your booking page. Reset emails can take up to ten minutes to arrive.\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-07.2"
+        }
+      ]
+    },
+    "summary": "Password reset email not arriving. Standard steps from KB-07.2."
+  }
+}

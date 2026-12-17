@@ -1,0 +1,14 @@
+{
+  "ticketId": "T-010",
+  "source": "hand-authored",
+  "description": "Reports a probable reminder outage; nothing relevant was retrieved, so no draft.",
+  "proposal": {
+    "priority": "high",
+    "sentiment": "negative",
+    "language": "en",
+    "confidence": 0.8,
+    "category": "bug",
+    "action": "route_to_human",
+    "summary": "Email reminders have not been sent since yesterday for this customer; three missed appointments. Retrieved passages only explain how to turn reminders on, which does not help. Check the status page and reminder queue."
+  }
+}

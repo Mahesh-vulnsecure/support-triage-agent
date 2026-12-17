@@ -1,0 +1,25 @@
+{
+  "ticketId": "T-003",
+  "source": "hand-authored",
+  "description": "Competent answer about the embed widget.",
+  "proposal": {
+    "priority": "normal",
+    "sentiment": "neutral",
+    "language": "en",
+    "confidence": 0.9,
+    "category": "how_to",
+    "action": "send_reply",
+    "reply": {
+      "body": "Hi <name:p2>,\n\nYes. Open Settings > Booking page > Embed and copy the code snippet, then paste it into your website builder's custom HTML block where you want the widget to appear and publish your site. The widget shows the same services and availability as your booking page.\n\nGuide: https://help.pebblebook.example/articles/KB-12\n\nBest regards,\nPebblebook Support",
+      "citations": [
+        {
+          "passageId": "KB-12.1"
+        },
+        {
+          "passageId": "KB-12.2"
+        }
+      ]
+    },
+    "summary": "How-to: embedding the booking widget. Answered from KB-12."
+  }
+}
