@@ -16,7 +16,8 @@ export const CATEGORIES = [
 export type Category = (typeof CATEGORIES)[number];
 
 export const TicketSchema = z.object({
-  id: z.string().regex(/^T-\d{3}$/),
+  /** Fixture ids look like T-001; tickets posted to `serve` may use the helpdesk id (e.g. ZD-48213). */
+  id: z.string().regex(/^[A-Za-z0-9_-]{1,64}$/),
   receivedAt: z.string(),
   channel: z.enum(["email", "chat", "form"]),
   requester: z.object({ name: z.string(), email: z.string() }),

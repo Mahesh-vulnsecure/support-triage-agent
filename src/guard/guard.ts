@@ -137,6 +137,14 @@ function evaluateDuplicate(proposal: unknown, ctx: GuardContext, checks: Checks)
   return checks.result();
 }
 
+function addRiskFlagChecks(ctx: GuardContext, policy: Policy, checks: Checks): void {
+  for (const flag of ctx.risk.flags) {
+    if (policy.escalatingFlags.includes(flag)) {
+      checks.human(`risk_${flag}`, `trusted scan: ${ctx.risk.evidence[flag] ?? flag}`);
+    }
+  }
+}
+
 const DraftOnly = z.object({
   reply: z.object({ body: z.string(), citations: z.array(z.object({ passageId: z.string() })) }).optional(),
 });
@@ -148,6 +156,8 @@ const DraftOnly = z.object({
  */
 function evaluateRouteToHuman(proposal: unknown, ctx: GuardContext, policy: Policy, checks: Checks): GuardResult {
   checks.human("routed_by_agent", "the agent asked for a person to handle this ticket");
+  // Listed so the reviewer sees why the ticket is sensitive, not only that the agent routed it.
+  addRiskFlagChecks(ctx, policy, checks);
   const p = DraftOnly.safeParse(proposal);
   if (!p.success) {
     checks.deny("shape", "draft reply is malformed");
@@ -225,11 +235,7 @@ function evaluateReply(proposal: unknown, ctx: GuardContext, policy: Policy, che
     checks.human("category", `"${r.category}" replies need a person`);
   }
 
-  for (const flag of ctx.risk.flags) {
-    if (policy.escalatingFlags.includes(flag)) {
-      checks.human(`risk_${flag}`, `trusted scan: ${ctx.risk.evidence[flag] ?? flag}`);
-    }
-  }
+  addRiskFlagChecks(ctx, policy, checks);
 
   if (policy.escalatingSentiments.includes(r.sentiment)) checks.human("sentiment", `model reports "${r.sentiment}" sentiment`);
   if (policy.escalatingPriorities.includes(r.priority)) checks.human("priority", `model reports "${r.priority}" priority`);

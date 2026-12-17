@@ -62,7 +62,7 @@ export class NoModelDriver implements AgentDriver {
   propose(input: ModelInput): Promise<DriverResult> {
     return Promise.resolve({
       raw: {
-        category: "out_of_scope",
+        category: "unclassified",
         priority: "normal",
         sentiment: "neutral",
         language: "en",

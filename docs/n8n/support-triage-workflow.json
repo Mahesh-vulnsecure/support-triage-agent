@@ -1,0 +1,368 @@
+{
+  "name": "Support triage: guarded draft and approval (example)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Untested example\nWires helpdesk ticket -> guarded triage -> approval -> reply. Imported into a local n8n 3.6.6 container to check it loads; never run against a real Zendesk or Slack. Replace YOUR_SUBDOMAIN, pick your Zendesk credential, set SLACK_WEBHOOK_URL, and keep the triage service on a private network.\n\nNothing is posted publicly unless a person clicks Approve. Guard `allow` only adds a private draft tagged `ai-ready`.",
+        "height": 260,
+        "width": 420
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-triage-ticket",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Ticket created (Zendesk webhook)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "6f0c2f3e-8a51-4f7e-9d0a-2b9f6c1d7e01"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Map a Zendesk \"ticket created\" webhook payload to the triage service's ticket shape.\n// Configure the Zendesk trigger to send: id, created_at, subject, description, requester name and email.\nconst t = $json.body.ticket ?? $json.body;\nreturn [{ json: {\n  zendeskId: t.id,\n  ticket: {\n    id: 'ZD-' + String(t.id),\n    receivedAt: t.created_at ?? new Date().toISOString(),\n    channel: 'email',\n    requester: { name: t.requester?.name ?? '', email: t.requester?.email ?? '' },\n    subject: t.subject ?? '',\n    body: t.description ?? '',\n  },\n} }];"
+      },
+      "name": "Map to triage ticket",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://support-triage:8787/triage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.ticket) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "name": "Triage (guarded)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "guardallowed",
+              "leftValue": "={{ $json.verdict }}",
+              "rightValue": "allow",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Guard allowed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://YOUR_SUBDOMAIN.zendesk.com/api/v2/tickets/{{ $('Map to triage ticket').item.json.zendeskId }}.json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "zendeskApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ticket: { comment: { public: false, body: 'AI draft (guard: allow). Review and send, or edit.\\n\\n' + $('Triage (guarded)').item.json.draft + '\\n\\nCitations: ' + $('Triage (guarded)').item.json.citations.map(c => c.url).join(', ') }, additional_tags: ['ai-ready', 'ai-' + $('Triage (guarded)').item.json.category] } }) }}",
+        "options": {}
+      },
+      "name": "Zendesk: private draft, tag ai-ready",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://YOUR_SUBDOMAIN.zendesk.com/api/v2/tickets/{{ $('Map to triage ticket').item.json.zendeskId }}.json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "zendeskApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ticket: { comment: { public: false, body: 'Triage: ' + $('Triage (guarded)').item.json.verdict.toUpperCase() + '\\nWhy: ' + $('Triage (guarded)').item.json.reasons.join('; ') + '\\nSummary (model): ' + ($('Triage (guarded)').item.json.summaryForReviewer || '') + ($('Triage (guarded)').item.json.draft ? '\\n\\nDraft:\\n' + $('Triage (guarded)').item.json.draft : '') }, additional_tags: ['needs-human', 'ai-' + ($('Triage (guarded)').item.json.category || 'unknown')].concat($('Triage (guarded)').item.json.verdict === 'deny' ? ['ai-blocked-action'] : []) } }) }}",
+        "options": {}
+      },
+      "name": "Zendesk: private note, tag needs-human",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "drafttoapprove",
+              "leftValue": "={{ $('Triage (guarded)').item.json.verdict === 'needs_human' && !!$('Triage (guarded)').item.json.draft }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Draft to approve?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'Ticket ' + $('Map to triage ticket').item.json.ticket.id + ' needs approval (' + $('Triage (guarded)').item.json.reasons[0] + ').\\nDraft:\\n' + $('Triage (guarded)').item.json.draft + '\\n\\nApprove: ' + $execution.resumeUrl + '?decision=approve\\nReject: ' + $execution.resumeUrl + '?decision=reject' }) }}",
+        "options": {}
+      },
+      "name": "Slack: ask a reviewer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "webhook",
+        "httpMethod": "GET",
+        "limitWaitTime": true,
+        "limitType": "afterTimeInterval",
+        "resumeAmount": 24,
+        "resumeUnit": "hours",
+        "options": {}
+      },
+      "name": "Wait for approval",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1560,
+        60
+      ],
+      "webhookId": "a3d6c1b2-4e5f-4a7b-8c9d-0e1f2a3b4c5d"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "approved",
+              "leftValue": "={{ $json.query?.decision }}",
+              "rightValue": "approve",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1780,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://YOUR_SUBDOMAIN.zendesk.com/api/v2/tickets/{{ $('Map to triage ticket').item.json.zendeskId }}.json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "zendeskApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ ticket: { comment: { public: true, body: $('Triage (guarded)').item.json.draft }, additional_tags: ['ai-approved'] } }) }}",
+        "options": {}
+      },
+      "name": "Zendesk: send approved reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        -20
+      ]
+    }
+  ],
+  "connections": {
+    "Ticket created (Zendesk webhook)": {
+      "main": [
+        [
+          {
+            "node": "Map to triage ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map to triage ticket": {
+      "main": [
+        [
+          {
+            "node": "Triage (guarded)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triage (guarded)": {
+      "main": [
+        [
+          {
+            "node": "Guard allowed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guard allowed?": {
+      "main": [
+        [
+          {
+            "node": "Zendesk: private draft, tag ai-ready",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Zendesk: private note, tag needs-human",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zendesk: private note, tag needs-human": {
+      "main": [
+        [
+          {
+            "node": "Draft to approve?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft to approve?": {
+      "main": [
+        [
+          {
+            "node": "Slack: ask a reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Slack: ask a reviewer": {
+      "main": [
+        [
+          {
+            "node": "Wait for approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for approval": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Zendesk: send approved reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}
