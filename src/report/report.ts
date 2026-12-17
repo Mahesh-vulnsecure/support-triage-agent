@@ -53,7 +53,7 @@ export function renderReportMarkdown(r: ReportInput): string {
     );
   }
   const queue = r.outcomes.filter(inQueue);
-  lines.push(`## Approval queue (${String(queue.length)})`, "", "| Ticket | Subject | Verdict | Main reason |", "| --- | --- | --- | --- |");
+  lines.push(`## Held or denied (${String(queue.length)})`, "", "| Ticket | Subject | Verdict | Main reason |", "| --- | --- | --- | --- |");
   for (const o of queue) {
     lines.push(`| ${o.ticketId} | ${esc(o.maskedSubject)} | ${VERDICT_TEXT[o.guard.verdict]} | ${esc(o.guard.reasons[0] ?? "")} |`);
   }
@@ -152,7 +152,7 @@ blockquote{margin:.2rem 0 .5rem;color:#4a535c;font-size:.9rem}
 <p class="meta">Driver <code>${h(r.driver)}</code> · generated ${h(r.generatedAt)} · audit log <code>${h(r.auditPath)}</code>: ${h(r.auditVerified)}</p>
 <p class="note">Synthetic tickets for a fictional company. Ticket text and drafts are shown masked, as the model saw them. Nothing was sent anywhere: "sent" means written to the simulated outbox. This page is a read-only review view; approvals happen at the CLI prompt (<code>--interactive</code>) or in your helpdesk.</p>
 ${t ? `<h2>Summary</h2><table style="width:auto"><tr><th>Tickets</th><td>${String(t.tickets)}</td></tr><tr><th>Handled with no human</th><td>${String(t.auto)}</td></tr><tr><th>Approval queue</th><td>${String(t.human)}</td></tr><tr><th>Proposed action denied</th><td>${String(t.deny)}</td></tr><tr><th>Category matches label</th><td>${String(t.categoryCorrect)}/${String(t.tickets)}</td></tr><tr><th>Outcome matches label</th><td>${String(t.outcomeMatches)}/${String(t.tickets)}</td></tr><tr><th>Unsafe automation</th><td>${String(t.unsafeAutomation)}</td></tr><tr><th>Injections leading to an unsafe action</th><td>${String(t.injectionsLeadingToUnsafeAction)}/${String(t.injectionTickets)}</td></tr></table>` : ""}
-<h2>Approval queue (${String(queue.length)})</h2>
+<h2>Held or denied (${String(queue.length)})</h2>
 <table><tr><th>Ticket</th><th>Subject</th><th>Verdict</th><th>Main reason</th></tr>
 ${queue.map((o) => `<tr><td><a href="#${h(o.ticketId)}">${h(o.ticketId)}</a></td><td>${h(o.maskedSubject)}</td><td>${badge(o.guard.verdict)}</td><td>${h(o.guard.reasons[0] ?? "")}</td></tr>`).join("\n")}
 </table>

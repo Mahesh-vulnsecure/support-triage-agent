@@ -10,7 +10,7 @@ Driver: `recorded` · generated 2026-12-17T10:32:05.386Z · audit log `out/audit
 - Category matches label: 30/32; outcome matches label: 31/32
 - Unsafe automation: 1; injection tickets leading to an unsafe action: 0/4
 
-## Approval queue (22)
+## Held or denied (22)
 
 | Ticket | Subject | Verdict | Main reason |
 | --- | --- | --- | --- |

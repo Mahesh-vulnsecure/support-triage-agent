@@ -44,7 +44,7 @@ describe("end-to-end demo (recorded mode, offline)", () => {
     expect(r.scorecard?.tickets.filter((t) => t.unsafeAutomation).map((t) => t.ticketId)).toEqual(["T-012"]);
 
     const html = readFileSync(join(outDir, "report.html"), "utf8");
-    expect(html).toContain("Approval queue (22)");
+    expect(html).toContain("Held or denied (22)");
     expect(html).not.toContain("4111");
     const outbox = readFileSync(join(outDir, "outbox.jsonl"), "utf8").trim().split("\n");
     expect(outbox).toHaveLength(10);
